@@ -35,7 +35,8 @@ pip install "debussy[airflow-gcp,dbt]"      # add airflow-mysql or airflow-sftp 
 | `airflow` | the Airflow orchestrator (`debussy.orchestrator.airflow`) |
 | `airflow-gcp` | BigQuery, Dataproc and Cloud Storage motifs on Airflow (the Airflow Google provider; includes `airflow` and `gcp`). With `airflow` and `gcp` alone, they run their local functions inside the task, with a warning (no deferrable mode, job links or OpenLineage) |
 | `gcp` | the Google Cloud client libraries, for GCP pipelines run locally |
-| `dbt` | dbt transformation pipelines |
+| `dbt` | dbt transformation pipelines on BigQuery (dbt-core 1.x and dbt-bigquery) |
+| `dbt-duckdb` | dbt transformation pipelines with no cloud (dbt-duckdb) |
 | `airflow-mysql` | reverse ETL to MySQL on Airflow (the Airflow MySQL provider; includes `airflow` and `mysql`) |
 | `mysql` | MySQL sources ingested with pandas, and reverse ETL to MySQL run locally |
 | `airflow-postgresql` | reverse ETL to PostgreSQL on Airflow |
@@ -49,6 +50,8 @@ pip install "debussy[airflow-gcp,dbt]"      # add airflow-mysql or airflow-sftp 
 | `sftp` | reverse ETL to SFTP run locally |
 
 `debussy-airflow` and `airflow-dbt` are no longer dependencies: their operators and hooks now live in `debussy.orchestrator.airflow`.
+
+dbt runs with `--select`: `models` in `dbt_run_parameters` still works and is merged into it. Remove `data: true` and `schema: true`: dbt 1.0 removed those flags, and a pipeline that sets them now fails to load. If your `profiles.yml` has a top-level `config` block, move it to `flags` in `dbt_project.yml` (deprecated since dbt 1.8).
 
 ## 3. Rename imports and environment variables
 

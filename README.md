@@ -116,7 +116,8 @@ The base package (`pip install debussy`) contains the orchestrator-neutral core,
 | `airflow-aws` | `airflow`, `aws` and the Airflow Amazon provider | An AWS platform on Airflow, and reverse ETL to S3 on Airflow |
 | `azure` | The Azure Data Lake Storage and identity libraries | An Azure platform (ADLS Gen2) run locally, and reverse ETL to ADLS |
 | `airflow-azure` | `airflow`, `azure` and the Airflow Microsoft Azure provider | An Azure platform on Airflow, and reverse ETL to Azure Blob Storage or ADLS Gen2 on Airflow |
-| `dbt` | `dbt-bigquery` | dbt transformation pipelines |
+| `dbt` | `dbt-core` 1.x and `dbt-bigquery` | dbt transformation pipelines on BigQuery, on Airflow and with `debussy run` |
+| `dbt-duckdb` | `dbt-core` 1.x, `dbt-duckdb` and `nocloud` | dbt transformation pipelines with no cloud (DuckDB) |
 | `mysql` | `PyMySQL` | MySQL sources ingested with pandas, and reverse ETL to MySQL run locally |
 | `airflow-mysql` | `airflow`, `mysql` and the Airflow MySQL provider | Reverse ETL to MySQL on Airflow with the provider's hook (without it, `airflow` and `mysql` are enough: the operator falls back to SQLAlchemy) |
 | `postgresql` | `psycopg` | PostgreSQL sources ingested with pandas, and reverse ETL to PostgreSQL run locally |
