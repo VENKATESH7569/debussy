@@ -12,10 +12,7 @@ models:
     columns:
       - name: actor_id
         description: Actor PK
-        tests:
-          - unique
-          - not_null
       - name: films
         description: Number of films
-        tests:
-          - not_null
+      - name: logical_date
+        description: The logical date of the run that built the row

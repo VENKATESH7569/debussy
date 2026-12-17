@@ -49,13 +49,11 @@ def fake_dbt(tmp_path, monkeypatch):
     script.chmod(0o755)
     monkeypatch.setenv("FAKE_DBT_RECORD", str(tmp_path / "record.json"))
     monkeypatch.setenv("DEBUSSY__LOCAL__HOME", str(tmp_path / "home"))
-    for name in (
-        "FAKE_DBT_EXIT",
-        "FAKE_DBT_SLEEP",
-        "FAKE_DBT_IGNORE_INT",
-        "DBT_USE_COLORS",
-    ):
+    for name in ("FAKE_DBT_EXIT", "FAKE_DBT_SLEEP", "FAKE_DBT_IGNORE_INT"):
         monkeypatch.delenv(name, raising=False)
+    # dbt settings of the machine running the tests (DBT_PROFILES_DIR...).
+    for name in [name for name in os.environ if name.startswith("DBT_")]:
+        monkeypatch.delenv(name)
     project = tmp_path / "project"
     project.mkdir()
     return SimpleFake(script, tmp_path / "record.json", project, tmp_path / "home")

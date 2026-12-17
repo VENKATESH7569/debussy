@@ -13,6 +13,9 @@ loads.
 - It stamps each row with the run's `logical_date`, which Debussy passes to dbt as a
   var, as Airflow does.
 
+Debussy runs `dbt run` only, so dbt tests in the project would not run in the
+pipeline: run `dbt test` or `dbt build` in the project's folder for those.
+
 Run it after the ingestion, from the repository root, in the same local home
 (`.debussy/local`, `pip install -e ".[dbt-duckdb]"`):
 
@@ -29,5 +32,8 @@ debussy run examples/data_transformation/duckdb_sakila_transformation/compositio
 
 python -c "import duckdb; print(duckdb.connect('.debussy/local/data/warehouse.duckdb').sql('SELECT * FROM debussy_refined.films_per_actor'))"
 ```
+
+If dbt fails with "Could not set lock on file", another program (a DuckDB UI or
+shell, DBeaver) has `warehouse.duckdb` open: close it and run again.
 
 See [dbt transformations](../../../docs/local.md#dbt-transformations).

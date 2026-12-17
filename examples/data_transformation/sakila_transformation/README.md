@@ -12,6 +12,8 @@ example loads.
   with the key file of the connection (`key_path` in `DEBUSSY__GCP__<CONN_ID>`), or with
   Application Default Credentials (`gcloud auth application-default login`) when it has
   none. See [dbt transformations](../../../docs/local.md#dbt-transformations).
+- The tests in `schema.yaml` do not run in the pipeline: Debussy runs `dbt run` only.
+  Run `dbt test` or `dbt build` in `sakila_dbt` to check them.
 - For a run with no cloud, see
   [`duckdb_sakila_transformation`](../duckdb_sakila_transformation).
 - dbt transformations on the Actian warehouse are not supported in 2.0: there is no dbt
