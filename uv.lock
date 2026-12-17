@@ -2450,6 +2450,7 @@ spark = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "jsonschema" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
@@ -2507,6 +2508,7 @@ provides-extras = ["airflow", "gcp", "airflow-gcp", "dbt", "dbt-duckdb", "mysql"
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "jsonschema" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff", specifier = "==0.17.6" },
